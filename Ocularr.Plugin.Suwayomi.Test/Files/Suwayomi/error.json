@@ -1,0 +1,1 @@
+{"errors":[{"message":"Exception while fetching data (/fetchSourceManga) : Source not found\r\n\r\njava.lang.Exception: Source not found","path":["fetchSourceManga"]}],"data":null}

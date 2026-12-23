@@ -1,0 +1,1 @@
+{"data":{"downloadStatus":{"state":"STARTED","queue":[{"state":"DOWNLOADING","progress":0.5,"tries":0,"chapter":{"id":101}},{"state":"ERROR","progress":0.0,"tries":3,"chapter":{"id":103}}]}}}
