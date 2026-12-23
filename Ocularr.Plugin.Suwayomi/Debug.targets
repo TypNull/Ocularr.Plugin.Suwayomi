@@ -1,0 +1,11 @@
+<Project>
+  <Target Name="PostBuild" AfterTargets="ILRepacker" Condition="'$(Configuration)' == 'Debug'">
+    <PropertyGroup>
+      <PluginName>Suwayomi</PluginName>
+      <DestinationFolder>C:\ProgramData\Ocularr\plugins\$(Author)\$(PluginName)</DestinationFolder>
+    </PropertyGroup>
+    <MakeDir Directories="$(DestinationFolder)" />
+    <Copy SourceFiles="$(TargetPath)" DestinationFiles="$(DestinationFolder)\$(AssemblyName).dll" SkipUnchangedFiles="true" />
+    <Copy SourceFiles="$(TargetDir)$(TargetName).deps.json" DestinationFiles="$(DestinationFolder)\$(AssemblyName).deps.json" SkipUnchangedFiles="true" Condition="Exists('$(TargetDir)$(TargetName).deps.json')" />
+  </Target>
+</Project>

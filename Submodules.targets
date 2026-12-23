@@ -1,0 +1,13 @@
+<Project>
+  <PropertyGroup>
+    <SubmoduleDir>$(MSBuildThisFileDirectory)Submodules\Ocularr</SubmoduleDir>
+    <SubmoduleMarker>$(SubmoduleDir)\src\NzbDrone.Core\Ocularr.Core.csproj</SubmoduleMarker>
+  </PropertyGroup>
+
+  <Target Name="InitializeSubmodules" BeforeTargets="_LoadRestoreGraphEntryPoints;BeforeBuild" Condition="'$(CI)' != 'true' and !Exists('$(SubmoduleMarker)')">
+    <Message Importance="High" Text="Checking git submodules..." />
+    <Exec Command="git submodule update --init --recursive" WorkingDirectory="$(MSBuildThisFileDirectory)" />
+    <Error Text="Failed to initialize git submodules. Please run 'git submodule update --init --recursive' manually from the repository root." Condition="!Exists('$(SubmoduleMarker)')" />
+    <Message Importance="High" Text="Submodules initialized successfully." />
+  </Target>
+</Project>

@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>Ocularr.Plugin.Suwayomi.Test</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Ocularr.Plugin.Suwayomi\Ocularr.Plugin.Suwayomi.csproj" />
+    <ProjectReference Include="..\Submodules\Ocularr\src\NzbDrone.Test.Common\Ocularr.Test.Common.csproj" AdditionalProperties="SolutionDir=$(PluginRootDir)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="Files\**\*.*">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+</Project>

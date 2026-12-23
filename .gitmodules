@@ -1,0 +1,4 @@
+[submodule "Submodules/Ocularr"]
+	path = Submodules/Ocularr
+	url = https://github.com/Cularr/Ocularr.git
+	branch = develop

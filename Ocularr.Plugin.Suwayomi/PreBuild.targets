@@ -1,0 +1,8 @@
+<Project>
+  <Target Name="OcularrFrontendBuild" BeforeTargets="BeforeBuild" DependsOnTargets="InitializeSubmodules" Condition="'$(CI)' != 'true'">
+    <Message Importance="High" Text="Checking Ocularr frontend..." Condition="!Exists('$(SubmoduleDir)\_output\UI\')" />
+    <Exec Command="yarn install" WorkingDirectory="$(SubmoduleDir)" Condition="!Exists('$(SubmoduleDir)\_output\UI\')" />
+    <Exec Command="yarn build" WorkingDirectory="$(SubmoduleDir)" Condition="!Exists('$(SubmoduleDir)\_output\UI\')" />
+    <Message Importance="High" Text="Ocularr frontend built successfully." Condition="!Exists('$(SubmoduleDir)\_output\UI\')" />
+  </Target>
+</Project>

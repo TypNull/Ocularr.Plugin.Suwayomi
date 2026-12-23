@@ -1,9 +1,29 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
-
   <PropertyGroup>
-    <TargetFramework>net10.0</TargetFramework>
-    <ImplicitUsings>enable</ImplicitUsings>
-    <Nullable>enable</Nullable>
+    <RootNamespace>Ocularr.Plugin.Suwayomi</RootNamespace>
+    <AssemblyName>Ocularr.Plugin.Suwayomi</AssemblyName>
+    <AssemblyVersion>1.0.0.0</AssemblyVersion>
+    <DebugType Condition="'$(Configuration)'=='Debug'">embedded</DebugType>
+    <Author>TypNull</Author>
   </PropertyGroup>
 
+  <ItemGroup>
+    <PackageReference Include="ILRepack.Lib.MSBuild.Task" Version="2.0.46">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Submodules\Ocularr\src\NzbDrone.Common\Ocularr.Common.csproj" AdditionalProperties="SolutionDir=$(PluginRootDir)">
+      <Private>false</Private>
+    </ProjectReference>
+    <ProjectReference Include="..\Submodules\Ocularr\src\NzbDrone.Core\Ocularr.Core.csproj" AdditionalProperties="SolutionDir=$(PluginRootDir)">
+      <Private>false</Private>
+    </ProjectReference>
+  </ItemGroup>
+
+  <Import Project="$(MSBuildProjectDirectory)\PreBuild.targets" />
+  <Import Project="$(MSBuildProjectDirectory)\PluginInfo.targets" />
+  <Import Project="$(MSBuildProjectDirectory)\Debug.targets" />
 </Project>

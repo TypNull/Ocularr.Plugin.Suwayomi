@@ -1,0 +1,16 @@
+<Project>
+  <Target Name="ILRepacker" AfterTargets="Build">
+    <ItemGroup>
+      <InputAssemblies Include="$(OutputPath)$(AssemblyName).dll" />
+    </ItemGroup>
+
+    <ILRepack
+      Parallel="true"
+      Internalize="true"
+      InputAssemblies="@(InputAssemblies)"
+      TargetKind="Dll"
+      DebugInfo="true"
+      LibraryPath="$(OcularrRootDir)_output\$(TargetFramework)\;$(OutputPath)"
+      OutputFile="$(OutputPath)$(AssemblyName).dll" />
+  </Target>
+</Project>

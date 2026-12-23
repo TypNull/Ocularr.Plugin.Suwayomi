@@ -1,3 +1,9 @@
 <Solution>
+  <Folder Name="/Submodules/">
+    <Project Path="Submodules/Ocularr/src/NzbDrone.Common/Ocularr.Common.csproj" />
+    <Project Path="Submodules/Ocularr/src/NzbDrone.Core/Ocularr.Core.csproj" />
+    <Project Path="Submodules/Ocularr/src/NzbDrone.Test.Common/Ocularr.Test.Common.csproj" />
+  </Folder>
   <Project Path="Ocularr.Plugin.Suwayomi/Ocularr.Plugin.Suwayomi.csproj" />
+  <Project Path="Ocularr.Plugin.Suwayomi.Test/Ocularr.Plugin.Suwayomi.Test.csproj" />
 </Solution>
