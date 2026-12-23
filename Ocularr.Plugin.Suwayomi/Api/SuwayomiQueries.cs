@@ -14,6 +14,8 @@ namespace Ocularr.Plugin.Suwayomi.Api
 
         public const string EnqueueChapterDownload = "mutation ($id: Int!) { enqueueChapterDownload(input: { id: $id }) { clientMutationId } }";
 
+        public const string DequeueChapterDownload = "mutation ($id: Int!) { dequeueChapterDownload(input: { id: $id }) { clientMutationId } }";
+
         public const string FetchChapterPages = "mutation ($chapterId: Int!) { fetchChapterPages(input: { chapterId: $chapterId }) { pages } }";
 
         public const string DownloadStatus = "query { downloadStatus { state queue { state progress tries chapter { id } } } }";

@@ -19,6 +19,7 @@ namespace Ocularr.Plugin.Suwayomi.Api
         List<SuwayomiChapter> GetChapters(int mangaId, SuwayomiPluginSettings settings);
         SuwayomiChapter GetChapter(int chapterId, SuwayomiPluginSettings settings);
         void EnqueueChapterDownload(int chapterId, SuwayomiPluginSettings settings);
+        void DequeueChapterDownload(int chapterId, SuwayomiPluginSettings settings);
         SuwayomiDownloadStatus GetDownloadStatus(SuwayomiPluginSettings settings);
         void DeleteDownloadedChapter(int chapterId, SuwayomiPluginSettings settings);
         void DownloadChapterArchive(int chapterId, Stream target, SuwayomiPluginSettings settings);
@@ -88,6 +89,11 @@ namespace Ocularr.Plugin.Suwayomi.Api
         public void EnqueueChapterDownload(int chapterId, SuwayomiPluginSettings settings)
         {
             Execute<object>(SuwayomiQueries.EnqueueChapterDownload, new { id = chapterId }, "enqueueChapterDownload", settings);
+        }
+
+        public void DequeueChapterDownload(int chapterId, SuwayomiPluginSettings settings)
+        {
+            Execute<object>(SuwayomiQueries.DequeueChapterDownload, new { id = chapterId }, "dequeueChapterDownload", settings);
         }
 
         public SuwayomiDownloadStatus GetDownloadStatus(SuwayomiPluginSettings settings)
