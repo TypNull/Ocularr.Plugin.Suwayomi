@@ -19,6 +19,12 @@ namespace Ocularr.Plugin.Suwayomi.Test
         }
 
         [Test]
+        public void should_default_to_local_suwayomi()
+        {
+            new SuwayomiPluginSettings().BaseUrl.Should().Be("http://localhost:4567");
+        }
+
+        [Test]
         public void should_be_valid_with_url_only()
         {
             _settings.Validate().IsValid.Should().BeTrue();

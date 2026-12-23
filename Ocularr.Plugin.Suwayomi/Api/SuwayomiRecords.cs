@@ -61,6 +61,17 @@ namespace Ocularr.Plugin.Suwayomi.Api
         [property: JsonPropertyName("accessToken")] string AccessToken,
         [property: JsonPropertyName("refreshToken")] string RefreshToken);
 
+    public record SuwayomiExtensionStore(
+        [property: JsonPropertyName("indexUrl")] string IndexUrl,
+        [property: JsonPropertyName("name")] string Name);
+
+    public record SuwayomiExtension(
+        [property: JsonPropertyName("pkgName")] string PkgName,
+        [property: JsonPropertyName("name")] string Name,
+        [property: JsonPropertyName("lang")] string Lang,
+        [property: JsonPropertyName("isInstalled")] bool IsInstalled,
+        [property: JsonPropertyName("contentWarning")] SuwayomiContentWarning ContentWarning);
+
     public enum SuwayomiContentWarning
     {
         Safe,

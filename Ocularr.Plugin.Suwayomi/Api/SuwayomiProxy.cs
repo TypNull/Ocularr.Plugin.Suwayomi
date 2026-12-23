@@ -22,6 +22,12 @@ namespace Ocularr.Plugin.Suwayomi.Api
         SuwayomiDownloadStatus GetDownloadStatus(SuwayomiPluginSettings settings);
         void DeleteDownloadedChapter(int chapterId, SuwayomiPluginSettings settings);
         void DownloadChapterArchive(int chapterId, Stream target, SuwayomiPluginSettings settings);
+        List<SuwayomiExtensionStore> GetExtensionStores(SuwayomiPluginSettings settings);
+        SuwayomiExtensionStore AddExtensionStore(string indexUrl, SuwayomiPluginSettings settings);
+        List<SuwayomiExtension> GetExtensions(SuwayomiPluginSettings settings);
+        List<SuwayomiExtension> FetchExtensions(SuwayomiPluginSettings settings);
+        SuwayomiExtension InstallExtension(string pkgName, SuwayomiPluginSettings settings);
+        SuwayomiExtension UninstallExtension(string pkgName, SuwayomiPluginSettings settings);
     }
 
     public class SuwayomiProxy : ISuwayomiProxy
@@ -100,6 +106,36 @@ namespace Ocularr.Plugin.Suwayomi.Api
 
                 return request;
             });
+        }
+
+        public List<SuwayomiExtensionStore> GetExtensionStores(SuwayomiPluginSettings settings)
+        {
+            return Execute<List<SuwayomiExtensionStore>>(SuwayomiQueries.ExtensionStores, null, "extensionStores.nodes", settings);
+        }
+
+        public SuwayomiExtensionStore AddExtensionStore(string indexUrl, SuwayomiPluginSettings settings)
+        {
+            return Execute<SuwayomiExtensionStore>(SuwayomiQueries.AddExtensionStore, new { indexUrl }, "addExtensionStore.extensionStore", settings);
+        }
+
+        public List<SuwayomiExtension> GetExtensions(SuwayomiPluginSettings settings)
+        {
+            return Execute<List<SuwayomiExtension>>(SuwayomiQueries.Extensions, null, "extensions.nodes", settings);
+        }
+
+        public List<SuwayomiExtension> FetchExtensions(SuwayomiPluginSettings settings)
+        {
+            return Execute<List<SuwayomiExtension>>(SuwayomiQueries.FetchExtensions, null, "fetchExtensions.extensions", settings);
+        }
+
+        public SuwayomiExtension InstallExtension(string pkgName, SuwayomiPluginSettings settings)
+        {
+            return Execute<SuwayomiExtension>(SuwayomiQueries.InstallExtension, new { id = pkgName }, "updateExtension.extension", settings);
+        }
+
+        public SuwayomiExtension UninstallExtension(string pkgName, SuwayomiPluginSettings settings)
+        {
+            return Execute<SuwayomiExtension>(SuwayomiQueries.UninstallExtension, new { id = pkgName }, "updateExtension.extension", settings);
         }
 
         private T Execute<T>(string query, object variables, string path, SuwayomiPluginSettings settings)

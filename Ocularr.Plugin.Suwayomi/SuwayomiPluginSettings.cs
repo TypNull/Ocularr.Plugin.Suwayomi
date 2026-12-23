@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using FluentValidation;
 using NzbDrone.Common.Extensions;
 using NzbDrone.Core.Annotations;
@@ -26,7 +27,13 @@ namespace Ocularr.Plugin.Suwayomi
     {
         private static readonly SuwayomiPluginSettingsValidator Validator = new();
 
-        [FieldDefinition(0, Label = "URL", HelpText = "Suwayomi server URL, e.g. http://localhost:4567")]
+        public SuwayomiPluginSettings()
+        {
+            BaseUrl = "http://localhost:4567";
+            Extensions = [];
+        }
+
+        [FieldDefinition(0, Label = "URL", Type = FieldType.Url, Placeholder = "http://localhost:4567")]
         public string BaseUrl { get; set; }
 
         [FieldDefinition(1, Label = "Username", Type = FieldType.Textbox, Privacy = PrivacyLevel.UserName, HelpText = "Required when Suwayomi uses Basic Auth or UI Login")]
@@ -34,6 +41,12 @@ namespace Ocularr.Plugin.Suwayomi
 
         [FieldDefinition(2, Label = "Password", Type = FieldType.Password, Privacy = PrivacyLevel.Password)]
         public string Password { get; set; }
+
+        [FieldDefinition(3, Label = "Extensions", Type = FieldType.Select, SelectOptionsProviderAction = "getExtensions", HelpText = "Extensions Suwayomi has installed.")]
+        public IEnumerable<string> Extensions { get; set; }
+
+        [FieldDefinition(4, Label = "Install Extensions", Type = FieldType.Action, Placeholder = "Install from Suwayomi", HelpText = "Installs the selected extensions and uninstalls the others.")]
+        public string InstallExtensions { get; set; }
 
         public NzbDroneValidationResult Validate()
         {

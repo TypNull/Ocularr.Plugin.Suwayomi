@@ -22,6 +22,20 @@ namespace Ocularr.Plugin.Suwayomi.Api
 
         public const string RefreshToken = "mutation ($refreshToken: String!) { refreshToken(input: { refreshToken: $refreshToken }) { accessToken } }";
 
+        public const string ExtensionStores = "query { extensionStores { nodes { indexUrl name } } }";
+
+        public const string AddExtensionStore = "mutation ($indexUrl: String!) { addExtensionStore(input: { indexUrl: $indexUrl }) { extensionStore { indexUrl name } } }";
+
+        public const string Extensions = "query { extensions { nodes { " + ExtensionFields + " } } }";
+
+        public const string FetchExtensions = "mutation { fetchExtensions(input: {}) { extensions { " + ExtensionFields + " } } }";
+
+        public const string InstallExtension = "mutation ($id: String!) { updateExtension(input: { id: $id, patch: { install: true } }) { extension { " + ExtensionFields + " } } }";
+
+        public const string UninstallExtension = "mutation ($id: String!) { updateExtension(input: { id: $id, patch: { uninstall: true } }) { extension { " + ExtensionFields + " } } }";
+
         private const string ChapterFields = "id mangaId name chapterNumber scanlator uploadDate pageCount isDownloaded realUrl";
+
+        private const string ExtensionFields = "pkgName name lang isInstalled contentWarning";
     }
 }
