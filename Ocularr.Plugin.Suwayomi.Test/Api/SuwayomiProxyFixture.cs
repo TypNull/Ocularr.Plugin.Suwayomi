@@ -126,6 +126,14 @@ namespace Ocularr.Plugin.Suwayomi.Test.Api
         }
 
         [Test]
+        public void should_return_no_chapters_when_suwayomi_finds_none()
+        {
+            GivenResponses("no_chapters.json");
+
+            Subject.GetChapters(12, _settings).Should().BeEmpty();
+        }
+
+        [Test]
         public void should_parse_single_chapter()
         {
             GivenResponses("chapter.json");

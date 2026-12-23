@@ -1,0 +1,1 @@
+{"errors": [{"message": "Exception while fetching data (/fetchMangaAndChapters) : No chapters found\r\n\r\njava.lang.Exception: No chapters found", "path": ["fetchMangaAndChapters"]}], "data": null}

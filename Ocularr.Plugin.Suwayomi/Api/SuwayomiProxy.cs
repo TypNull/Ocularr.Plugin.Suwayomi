@@ -22,6 +22,8 @@ namespace Ocularr.Plugin.Suwayomi.Api
         SuwayomiDownloadStatus GetDownloadStatus(SuwayomiPluginSettings settings);
         void DeleteDownloadedChapter(int chapterId, SuwayomiPluginSettings settings);
         void DownloadChapterArchive(int chapterId, Stream target, SuwayomiPluginSettings settings);
+        List<string> GetChapterPages(int chapterId, SuwayomiPluginSettings settings);
+        byte[] GetPage(string path, SuwayomiPluginSettings settings);
         List<SuwayomiExtensionStore> GetExtensionStores(SuwayomiPluginSettings settings);
         SuwayomiExtensionStore AddExtensionStore(string indexUrl, SuwayomiPluginSettings settings);
         List<SuwayomiExtension> GetExtensions(SuwayomiPluginSettings settings);
@@ -32,6 +34,8 @@ namespace Ocularr.Plugin.Suwayomi.Api
 
     public class SuwayomiProxy : ISuwayomiProxy
     {
+        private const string NoChaptersFound = "No chapters found";
+
         private static readonly JsonSerializerOptions SerializerOptions = STJson.GetSerializerSettings();
 
         private readonly IHttpClient _httpClient;
@@ -66,7 +70,14 @@ namespace Ocularr.Plugin.Suwayomi.Api
 
         public List<SuwayomiChapter> GetChapters(int mangaId, SuwayomiPluginSettings settings)
         {
-            return Execute<List<SuwayomiChapter>>(SuwayomiQueries.Chapters, new { id = mangaId }, "fetchMangaAndChapters.chapters", settings);
+            try
+            {
+                return Execute<List<SuwayomiChapter>>(SuwayomiQueries.Chapters, new { id = mangaId }, "fetchMangaAndChapters.chapters", settings);
+            }
+            catch (SuwayomiException ex) when (ex.Message.EndsWith(NoChaptersFound, StringComparison.Ordinal))
+            {
+                return new List<SuwayomiChapter>();
+            }
         }
 
         public SuwayomiChapter GetChapter(int chapterId, SuwayomiPluginSettings settings)
@@ -106,6 +117,19 @@ namespace Ocularr.Plugin.Suwayomi.Api
 
                 return request;
             });
+        }
+
+        public List<string> GetChapterPages(int chapterId, SuwayomiPluginSettings settings)
+        {
+            return Execute<List<string>>(SuwayomiQueries.FetchChapterPages, new { chapterId }, "fetchChapterPages.pages", settings);
+        }
+
+        public byte[] GetPage(string path, SuwayomiPluginSettings settings)
+        {
+            var requestBuilder = SuwayomiRequestBuilder.Rest(settings, path.TrimStart('/'))
+                                                       .AddQueryParam("updateProgress", "false");
+
+            return Send(requestBuilder, settings, builder => builder.Build()).ResponseData;
         }
 
         public List<SuwayomiExtensionStore> GetExtensionStores(SuwayomiPluginSettings settings)
