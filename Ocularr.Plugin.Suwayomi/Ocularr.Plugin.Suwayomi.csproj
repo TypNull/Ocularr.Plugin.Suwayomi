@@ -1,8 +1,9 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+﻿<Project Sdk="Microsoft.NET.Sdk" TreatAsLocalProperty="AssemblyVersion">
   <PropertyGroup>
     <RootNamespace>Ocularr.Plugin.Suwayomi</RootNamespace>
     <AssemblyName>Ocularr.Plugin.Suwayomi</AssemblyName>
-    <AssemblyVersion>1.0.0.0</AssemblyVersion>
+    <Version>1.0.0</Version>
+    <AssemblyVersion>$(Version)</AssemblyVersion>
     <DebugType Condition="'$(Configuration)'=='Debug'">embedded</DebugType>
     <Author>TypNull</Author>
   </PropertyGroup>
